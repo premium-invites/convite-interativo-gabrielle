@@ -5,8 +5,8 @@ window.ALBUM_CONFIG={
  bucketOriginais:"originais-eventos",
  eventoId:"gabrielle-xv-2027",
  evento:{
-   titulo:"15 anos de Gabrielle",
-   subtitulo:"Cada foto, uma lembrança especial desta noite inesquecível."
+   titulo:"XV de Gabrielle",
+   subtitulo:"Gabrielle • XV"
  },
  moldura:"assets/moldura.png",
  qualidadeWebp:.82,
