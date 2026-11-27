@@ -3,898 +3,288 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-
-  <!-- ====================================================================
-       META TAGS DE PREVIEW (WHATSAPP / FACEBOOK / TWITTER)
-       --------------------------------------------------------------------
-       O crawler que gera o preview do WhatsApp NÃO executa JavaScript,
-       então estas tags não podem vir do config.js — precisam ficar aqui.
-       Edite este bloco APENAS ao trocar o nome do aniversariante ou o
-       link do repositório (URL_BASE abaixo). O resto da engine é automático.
-       ==================================================================== -->
-  <meta name="theme-color" content="#183f87">
-  <title>Convite 15 anos Gabrielle</title>
-
-  <!-- Cole aqui a URL base do convite publicado no GitHub Pages -->
-  <!-- Ex.: https://convitepremium.github.io/convite-premium-Joao/ -->
+  <meta name="theme-color" content="#0d1b35">
+  <meta name="robots" content="noindex,nofollow">
+  <title>XV anos de Geovanna Correia | Premium Invites</title>
+  <meta name="description" content="Você é nosso convidado para celebrar! 30/01/2027 às 20h.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Convite 15 anos Gabrielle">
-  <meta property="og:description" content="Clique para abrir o convite">
-  <meta property="og:url" content="https://premium-invites.github.io/convite-interativo-gabrielle/">
-  <meta property="og:image" content="https://premium-invites.github.io/convite-interativo-gabrielle/assets/preview-whatsapp.jpg">
-  <meta property="og:image:secure_url" content="https://premium-invites.github.io/convite-interativo-gabrielle/assets/preview-whatsapp.jpg">
+  <meta property="og:title" content="XV anos de Geovanna Correia">
+  <meta property="og:description" content="Você é nosso convidado para celebrar! 30/01/2027 às 20h.">
+  <meta property="og:url" content="https://premium-invites.github.io/convite-interativo-geovanna/">
+  <meta property="og:image" content="https://premium-invites.github.io/convite-interativo-geovanna/assets/preview-whatsapp.jpg">
+  <meta property="og:image:secure_url" content="https://premium-invites.github.io/convite-interativo-geovanna/assets/preview-whatsapp.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Convite15 anos Gabrielle">
-  <meta name="twitter:description" content="Clique para abrir o convite">
-  <meta name="twitter:image" content="https://premium-invites.github.io/convite-interativo-gabrielle/assets/preview-whatsapp.jpg">
-  <!-- Fim do bloco de preview -->
-
-  <link rel="preload" href="assets/opening.webp" as="image">
-  <link rel="preload" href="assets/video.mp4" as="video" type="video/mp4">
+  <meta name="twitter:title" content="XV anos de Geovanna Correia">
+  <meta name="twitter:description" content="Você é nosso convidado para celebrar! 30/01/2027 às 20h.">
+  <meta name="twitter:image" content="https://premium-invites.github.io/convite-interativo-geovanna/assets/preview-whatsapp.jpg">
   <style>
-    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-    html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
-    .screen{position:fixed;inset:0;display:none;background:#000;align-items:center;justify-content:center;overflow:hidden}
-    .screen.active{display:flex}
-    .screen::before{content:"";position:absolute;inset:-24px;background:var(--bg-img) center/cover no-repeat;filter:blur(18px);transform:scale(1.08);opacity:.55}
-    .stage{position:relative;z-index:1;height:100%;max-height:100svh;aspect-ratio:941/1672;max-width:100vw}
-    .art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none;z-index:1}
-    #opening{cursor:pointer;--bg-img:url('assets/opening.webp')}
-    #mainScreen{--bg-img:url('assets/principal.webp')}
-    #giftScreen{--bg-img:url('assets/presentes.webp')}
-    #dressScreen{--bg-img:url('assets/dresscode.webp')}
-    #manualScreen{--bg-img:url('assets/manual.webp')}
-    #countdownScreen{--bg-img:url('assets/contagem.webp')}
-    #videoScreen{--bg-img:url('assets/principal.webp')}
-    #videoPlayer{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:contain;background:#000}
-    .hotspot{position:absolute;border:0;background:transparent;cursor:pointer;z-index:5}
-    .countdown-box{position:absolute;z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;justify-items:center;column-gap:var(--count-gap,8px);padding:var(--count-padding,8px);text-align:center;color:var(--count-number,#fff);font-variant-numeric:tabular-nums;overflow:visible}
-    .countdown-item{width:100%;min-width:0;text-shadow:0 2px 8px rgba(0,0,0,.48);display:flex;flex-direction:column;align-items:center;justify-content:center}
-    .countdown-value{display:block;font-size:var(--count-value-size,34px);font-weight:900;line-height:1;white-space:nowrap}
-    .countdown-label{display:block;margin-top:var(--count-label-gap,5px);font-size:var(--count-label-size,11px);font-weight:800;line-height:1.15;letter-spacing:.08em;text-transform:uppercase;color:var(--count-label,#fff);white-space:nowrap}
-    .countdown-message{font-size:clamp(18px,4.4vw,38px);font-weight:900;text-shadow:0 2px 8px rgba(0,0,0,.48)}
-    body.editor-on .countdown-box{background:rgba(255,170,40,.22);outline:2px solid rgba(255,255,255,.95);border-radius:10px}
-    body.editor-on .countdown-box::before{content:"Contador";position:absolute;left:6px;top:6px;background:#fff;color:#7b3650;border-radius:999px;padding:4px 8px;font-size:12px;font-weight:800;box-shadow:0 2px 8px #0004}
-    body.editor-on .countdown-box.selected{background:rgba(50,180,255,.28);outline:3px solid #fff}
-    body.editor-on .countdown-box .resize{position:absolute;right:-7px;bottom:-7px;width:18px;height:18px;background:#fff;border:2px solid #7b3650;border-radius:50%;box-shadow:0 2px 8px #0006}
-    .back{position:absolute;top:calc(env(safe-area-inset-top) + 14px);left:14px;z-index:10;border:0;border-radius:999px;padding:10px 14px;background:var(--back-bg,rgba(255,255,255,.76));color:var(--back-color,#6b3a21);font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.22);cursor:pointer}
-    .back.text-hidden{background:transparent!important;color:transparent!important;box-shadow:none!important;padding:0!important}
-    body.editor-on .back{outline:2px dashed rgba(255,255,255,.95);background:rgba(70,160,255,.28)!important;color:#fff!important;box-shadow:none}
-    body.editor-on .back::after{content:attr(data-label);position:absolute;left:4px;top:4px;background:#fff;color:#7b3650;border-radius:999px;padding:3px 7px;font-size:11px;font-weight:800;white-space:nowrap}
-    body.editor-on .back.selected{outline:3px solid #fff}
-    body.editor-on .back .resize{position:absolute;right:-7px;bottom:-7px;width:18px;height:18px;background:#fff;border:2px solid #7b3650;border-radius:50%;box-shadow:0 2px 8px #0006}
-    .skip{position:absolute;top:calc(env(safe-area-inset-top) + 14px);right:14px;z-index:10;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:10px 16px;background:rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.45);box-shadow:0 4px 14px rgba(0,0,0,.18)}
-    .loading{position:absolute;bottom:28px;left:0;right:0;text-align:center;color:#fff;text-shadow:0 2px 8px #000;font-size:14px;opacity:.85}
-    .tap-btn{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);z-index:6;border:1px solid rgba(255,255,255,.72);border-radius:999px;padding:12px 22px;background:rgba(255,255,255,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;text-shadow:0 1px 5px rgba(0,0,0,.55);box-shadow:0 8px 22px rgba(0,0,0,.20);animation:pulse 1.8s ease-in-out infinite}
-    .music-unlock{display:none;position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translateX(-50%);z-index:12;border:1px solid rgba(255,255,255,.65);border-radius:999px;padding:11px 18px;background:rgba(255,255,255,.20);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:13px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;text-shadow:0 1px 5px rgba(0,0,0,.55);box-shadow:0 8px 22px rgba(0,0,0,.22)}
-    body.need-music #musicUnlock{display:block}
-    .fade-out{animation:fadeOut .75s ease forwards}.fade-in{animation:fadeIn .75s ease forwards}
-    @keyframes pulse{0%,100%{transform:translateX(-50%) scale(1);opacity:.88}50%{transform:translateX(-50%) scale(1.035);opacity:1}}
-    @keyframes fadeOut{to{opacity:0;filter:blur(8px)}}@keyframes fadeIn{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:blur(0)}}
-    body.editor-on .hotspot{background:rgba(255,70,120,.22);outline:2px solid rgba(255,255,255,.9);border-radius:10px}
-    body.editor-on .hotspot::after{content:attr(data-label);position:absolute;left:6px;top:6px;background:#fff;color:#7b3650;border-radius:999px;padding:4px 8px;font-size:12px;font-weight:800;box-shadow:0 2px 8px #0004;white-space:nowrap}
-    body.editor-on .hotspot.selected{background:rgba(50,180,255,.28);outline:3px solid #fff}
-    body.editor-on .hotspot .resize{position:absolute;right:-7px;bottom:-7px;width:18px;height:18px;background:#fff;border:2px solid #7b3650;border-radius:50%;box-shadow:0 2px 8px #0006}
-    .editor-panel{
-  display:none;
-  position:fixed;
-  left:12px;
-  right:12px;
-  top:12px;
-  bottom:auto;
-  z-index:50;
-  max-width:560px;
-  margin:auto;
-  background:rgba(255,255,255,.94);
-  color:#4b2634;
-  border-radius:18px;
-  padding:12px;
-  box-shadow:0 12px 34px #0006;
-  font-size:13px;
-}
-    .editor-drag-handle{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:move;touch-action:none;user-select:none;padding:2px 2px 8px;border-bottom:1px solid rgba(213,168,183,.65)}
-    .editor-drag-handle button{cursor:pointer;flex:0 0 auto;padding:6px 9px!important;font-size:12px}
-    .editor-panel.dragging{opacity:.96;box-shadow:0 16px 42px #0008}
-    body.editor-on .editor-panel{display:block}.editor-panel b{font-size:14px}.editor-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}.editor-panel button,.editor-panel select,.editor-panel input{border:1px solid #d5a8b7;border-radius:10px;padding:8px;background:#fff;color:#4b2634;font-weight:700}.editor-panel input{width:74px}.editor-panel textarea{width:100%;height:78px;margin-top:8px;border:1px solid #d5a8b7;border-radius:10px;padding:8px;font-size:12px}.editor-mini{opacity:.75;font-size:12px;margin-top:6px}.edit-open{display:none;position:fixed;right:12px;bottom:12px;z-index:45;border:0;border-radius:999px;padding:10px 13px;background:rgba(255,255,255,.88);color:#6b3a21;font-weight:800;box-shadow:0 4px 16px #0004}body.can-edit .edit-open{display:block}body.editor-on .edit-open{display:none}
-  #infoPopup{margin:auto;width:min(90vw,63svh);padding:0;border:0;border-radius:12px}
-    #infoPopup::backdrop{background:#0d1839aa;backdrop-filter:blur(6px)}
-    #studioLink{position:absolute;left:37%;top:69%;width:58%;height:11%}
-    #closeInfo{position:absolute;right:6px;top:6px;border:0;border-radius:50%;width:36px;height:36px;font-size:24px}
+    *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0}
+    :root{--fundo:#0d1b35;--destaque:#d4adce;--texto:#fff;--vidro:rgba(255,255,255,.17);--borda:rgba(255,255,255,.55)}
+    body{background:#090e1b;color:var(--texto);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+    button{font:inherit;cursor:pointer;color:inherit}button:focus-visible,a:focus-visible{outline:3px solid #ffd16e;outline-offset:3px}
+    #app{width:100%;height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at center,#1f2e4b,#090e1b)}
+    #stage{position:relative;width:min(100vw,56.25dvh);height:min(100dvh,177.77778vw);aspect-ratio:9/16;background:var(--fundo);overflow:hidden;box-shadow:0 0 70px #0009;isolation:isolate}
+    .screen{position:absolute;inset:0;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .33s ease}
+    .screen.active{opacity:1;visibility:visible;pointer-events:auto;z-index:1}
+    .art{width:100%;height:100%;object-fit:fill;display:block;user-select:none;-webkit-user-drag:none}
+    .area{position:absolute;border:0;padding:0;min-width:12px;min-height:10px;background:transparent;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--texto);touch-action:none;border-radius:20px}
+    .area.glass{background:var(--vidro);border:1px solid var(--borda);border-radius:24%;backdrop-filter:blur(15px) saturate(1.55);-webkit-backdrop-filter:blur(15px) saturate(1.55);box-shadow:inset 0 1px 1px #fff8,0 6px 20px #0002;flex-direction:column;gap:5px;text-align:center;padding:7px}
+    .area.glass:active{transform:scale(.96)}.area .sym{font-size:clamp(17px,4.2vw,28px);line-height:1.1;filter:drop-shadow(0 1px 3px #0003)}
+    .area .lbl{font-size:clamp(8px,2.1vw,12px);font-weight:650;line-height:1.15;text-shadow:0 1px 3px #0008}
+    .area.info-button.glass{border-radius:50%;font-family:Georgia,serif}.area.info-button .sym{font-weight:700;font-size:clamp(19px,4vw,27px)}
+    .area.utility{background:var(--vidro);border:1px solid var(--borda);border-radius:100px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);text-align:center;font-size:clamp(11px,2.65vw,14px);font-weight:650;padding:5px}
+    .area.transparent{border:0;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+    .area.transparent .lbl,.area.transparent .sym,.area.transparent .utility-label{display:none}
+    .area.info-button .lbl{display:none}
+    #musicControl{position:absolute;top:13px;right:13px;z-index:10;background:#0006;border:1px solid #fff5;border-radius:50%;width:38px;height:38px;display:none;place-items:center;backdrop-filter:blur(14px);font-size:19px}
+    #videoScreen{background:#000}#openingVideo{width:100%;height:100%;object-fit:contain}#skipVideo{position:absolute;right:16px;bottom:24px;background:#0008;border:1px solid #fff8;border-radius:100px;padding:10px 16px}
+    #openCover{position:absolute;inset:0;border:0;background:none;width:100%;height:100%;display:flex;justify-content:center;align-items:flex-end;padding-bottom:11%;text-shadow:0 2px 7px #0009}
+    #coverPrompt{background:#14172d90;padding:9px 22px;border:1px solid #fff9;border-radius:100px;font-size:13px;backdrop-filter:blur(9px)}
+    #infoScrim{position:absolute;inset:0;background:#040714bc;backdrop-filter:blur(18px);z-index:12;display:none;place-items:center;padding:7%}
+    #infoScrim.open{display:grid}
+    #infoCard{position:relative;max-height:90%;max-width:92%;aspect-ratio:3/4;width:min(84%,360px);border-radius:20px;overflow:hidden;box-shadow:0 16px 50px #0009}
+    #infoCard .art{width:100%;height:100%;object-fit:fill}#infoCard .area{border-radius:17px}
+    #infoDismiss{z-index:2}#infoDismiss.glass{border-radius:50%;font-size:26px}
+    .countdown{text-align:center;width:100%;background:var(--vidro);border:1px solid var(--borda);border-radius:100px;backdrop-filter:blur(10px);padding:8px 9px;color:var(--texto);font-weight:700;font-variant-numeric:tabular-nums;font-size:clamp(10px,3vw,17px);letter-spacing:.03em}
+    .notice{position:absolute;left:7%;right:7%;bottom:4%;z-index:11;background:#101927d9;border:1px solid #ffffff55;padding:8px 12px;border-radius:12px;text-align:center;font-size:12px}
+    #editorUI{position:fixed;z-index:99;top:8px;left:8px;width:min(350px,calc(100vw - 16px));padding:12px;background:#121a2ff2;border:1px solid #ffffff66;border-radius:15px;color:white;display:none;gap:8px;box-shadow:0 8px 30px #0008}
+    #editorUI.open{display:grid}
+    #editorUI label{font-size:12px;font-weight:650;display:block}
+    #editorUI select,#editorUI button{width:100%;background:#253252;color:white;border:1px solid #ffffff55;border-radius:8px;padding:9px;font-size:13px}
+    #editorUI textarea{font-size:11px;width:100%;max-height:170px;background:#0a1427;color:white;resize:vertical}
+    #editorUI .editor-hint{color:#c9d6ee;line-height:1.35}
+    #editorUI .editor-group{display:grid;gap:5px}
+    #editorUI .editor-preview{display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:500}
+    #editorUI .editor-preview input{width:17px;height:17px;accent-color:#f1d67c}
+    #editorUI #editMinimize{background:#253252;border-color:#c8e5f766}
+    #editorUI.editor-collapsed > :not(strong):not(#editMinimize){display:none}
+    #editorUI #editAllInvisible{background:#30445e}
+    #editorUI #editCopy{background:#395e71;font-weight:700}
+    #editorUI .editor-output-note{font-size:11px;color:#c9d6ee}
+    .editor-on .area{outline:1.5px dashed #ffe478;outline-offset:-2px;background:#51450155!important;cursor:grab}
+    .editor-on .area[data-selected="true"]{outline:2.5px solid #64e4ff;outline-offset:-2px;background:#2a85a355!important}
+    .editor-on .area::after{content:attr(data-editor);position:absolute;bottom:100%;left:0;background:#332b17e8;color:white;font-size:10px;padding:2px 5px;border-radius:5px;white-space:nowrap}
+    .resize-handle{position:absolute;right:0;bottom:0;width:16px;height:16px;border-radius:4px;background:#ffe478;border:2px solid #352c17;display:none}
+    .editor-on .resize-handle{display:block;cursor:nwse-resize}
+    /* Prévia fiel: as áreas invisíveis ficam invisíveis, mas continuam clicáveis quando sair do editor. */
+    .editor-on.editor-preview-mode .area{outline:0!important;cursor:default;background:transparent!important}
+    .editor-on.editor-preview-mode .area.glass,.editor-on.editor-preview-mode .area.utility{background:var(--vidro)!important}
+    .editor-on.editor-preview-mode .area::after,.editor-on.editor-preview-mode .resize-handle{display:none!important}
+    @media(max-height:700px){#editorUI{max-height:calc(100dvh - 16px);overflow-y:auto}}
+    @media(max-width:370px){.area .lbl{font-size:9px}}@media(prefers-reduced-motion:reduce){.screen{transition:none}}
   </style>
 </head>
 <body>
-  <main>
-    <section id="opening" class="screen active" aria-label="Abrir convite">
-      <div class="stage">
-        <img class="art" src="assets/opening.webp" alt="Clique para abrir o convite" width="941" height="1672">
-        <button class="tap-btn" id="tapBtn" type="button" aria-label="Abrir convite">Toque para abrir</button>
-      </div>
-    </section>
-
-    <section id="videoScreen" class="screen" aria-label="Vídeo do convite">
-      <div class="stage"><video id="videoPlayer" src="assets/video.mp4" preload="metadata" playsinline webkit-playsinline></video></div>
-      <button class="skip" id="skipBtn" type="button">Pular vídeo</button>
-    </section>
-
-    <section id="mainScreen" class="screen" aria-label="Convite principal">
-      <div class="stage" id="mainStage">
-        <img class="art" src="assets/principal.webp" alt="Convite" loading="eager" width="941" height="1672">
-        <button class="hotspot" id="confirmBtn" data-key="confirm" data-label="WhatsApp" aria-label="Confirmar presença"></button>
-        <button class="hotspot" id="mapBtn" data-key="map" data-label="Localização" aria-label="Abrir localização"></button>
-        <button class="hotspot" id="giftBtn" data-key="gift" data-label="Presentes" aria-label="Ver sugestões de presentes"></button>
-        <button class="hotspot" id="dressBtn" data-key="dress" data-label="Dress Code" aria-label="Ver dress code"></button>
-        <button class="hotspot" id="infoBtn" data-key="info" data-label="Informações" aria-label="Informações"></button>
-        <button class="hotspot" id="manualBtn" data-key="manual" data-label="Manual do Convidado" aria-label="Ver manual do convidado"></button>
-        <button class="hotspot" id="countdownBtn" data-key="countdown" data-label="Contagem" aria-label="Ver contagem regressiva"></button>
-      </div>
-    </section>
-
-    <section id="giftScreen" class="screen" aria-label="Sugestões de presentes">
-      <div class="stage" id="giftStage">
-        <img class="art" src="assets/presentes.webp" alt="Sugestões de presentes" loading="lazy" width="941" height="1672">
-        <button class="hotspot" id="pixBtn" aria-label="Copiar chave Pix" style="left:33%;top:77%;width:34%;height:8%"></button>
-        <button class="back" id="backBtn" data-key="backGift" data-label="Voltar — Presentes">Voltar</button>
-      </div>
-    </section>
-
-    <section id="dressScreen" class="screen" aria-label="Dress code">
-      <div class="stage" id="dressStage">
-        <img class="art" src="assets/dresscode.webp" alt="Dress code" loading="lazy" width="941" height="1672">
-        <button class="back" id="dressBackBtn" data-key="backDress" data-label="Voltar — Dress Code">Voltar</button>
-      </div>
-    </section>
-
-    <section id="manualScreen" class="screen" aria-label="Manual do convidado">
-      <div class="stage" id="manualStage">
-        <img class="art" src="assets/manual.webp" alt="Manual do convidado" loading="lazy" width="941" height="1672">
-        <button class="back" id="manualBackBtn" data-key="backManual" data-label="Voltar — Manual do Convidado">Voltar</button>
-      </div>
-    </section>
-
-    <section id="countdownScreen" class="screen" aria-label="Contagem regressiva">
-      <div class="stage" id="countdownStage">
-        <img class="art" src="assets/contagem.webp" alt="Contagem regressiva" loading="lazy" width="941" height="1672">
-        <div class="countdown-box" id="countdownBox" data-key="counter" aria-live="polite">
-          <div class="countdown-item"><span class="countdown-value" id="countMonths">00</span><span class="countdown-label">Meses</span></div>
-          <div class="countdown-item"><span class="countdown-value" id="countDays">00</span><span class="countdown-label">Dias</span></div>
-          <div class="countdown-item"><span class="countdown-value" id="countHours">00</span><span class="countdown-label">Horas</span></div>
-          <div class="countdown-item"><span class="countdown-value" id="countMinutes">00</span><span class="countdown-label">Min</span></div>
-          <div class="countdown-item"><span class="countdown-value" id="countSeconds">00</span><span class="countdown-label">Seg</span></div>
-        </div>
-        <button class="back" id="countdownBackBtn" data-key="backCountdown" data-label="Voltar — Contagem">Voltar</button>
-      </div>
-    </section>
-  </main>
-
-  <!-- Botão global: aparece também durante o vídeo quando o iPhone bloquear o MP3 -->
-  <button class="music-unlock" id="musicUnlock" type="button">Ativar música</button>
-
-  <button class="edit-open" id="editOpen" type="button">Editar áreas</button>
-  <div class="editor-panel" id="editorPanel">
-    <div class="editor-drag-handle" id="editorDragHandle">
-      <b>Editor de áreas de clique</b>
-      <button id="centerEditor" type="button" title="Centralizar painel">Centralizar</button>
-    </div>
-    <div class="editor-mini">Arraste o painel pela barra acima. Arraste a área no convite e puxe a bolinha no canto para aumentar/diminuir. Use <b>?editor=1</b> no link para abrir este editor.</div>
-    <div class="editor-row">
-      <select id="areaSelect"><option value="confirm">WhatsApp</option><option value="map">Localização</option><option value="gift">Presentes</option><option value="dress">Dress Code</option><option value="manual">Manual do Convidado</option><option value="countdown">Contagem (botão)</option><option value="counter">Contador (na tela)</option></select>
-      <label>L <input id="inpL" type="number" step="0.1"></label>
-      <label>T <input id="inpT" type="number" step="0.1"></label>
-      <label>W <input id="inpW" type="number" step="0.1"></label>
-      <label>H <input id="inpH" type="number" step="0.1"></label>
-    </div>
-    <div class="editor-row" id="backTextRow" style="display:none">
-      <label><input id="showBackText" type="checkbox" checked> Mostrar texto “Voltar”</label>
-    </div>
-    <div class="editor-row">
-      <button id="saveAreas" type="button">Salvar neste navegador</button>
-      <button id="resetAreas" type="button">Resetar</button>
-      <button id="copyAreas" type="button">Copiar código</button>
-      <button id="closeEditor" type="button">Fechar</button>
-    </div>
-    <textarea id="exportBox" readonly placeholder="Aqui aparece o código para colar no config.js e deixar permanente."></textarea>
-  </div>
-
-  <dialog id="infoPopup" aria-label="Informações do convite">
-    <img src="assets/info.webp" alt="Convite criado por Pedro Vieira" style="width:100%;display:block">
-    <a id="studioLink" aria-label="Mais informações pelo WhatsApp"></a>
-    <button id="closeInfo" aria-label="Fechar">×</button>
-  </dialog>
-  <audio id="music" src="assets/musica.mp3" preload="auto" loop></audio>
-
-  <!-- config.js DEVE carregar antes da engine -->
+  <div id="app"><main id="stage" aria-label="Convite interativo">
+    <section id="carta" class="screen"><img class="art" alt="Carta de abertura"><button id="openCover" aria-label="Abrir o convite"><span id="coverPrompt">Toque para abrir</span></button></section>
+    <section id="videoScreen" class="screen"><video id="openingVideo" playsinline preload="metadata"></video><button id="skipVideo" type="button">Pular vídeo</button></section>
+    <section id="principal" class="screen"><img class="art" alt="Página principal do convite"><div id="mainAreas"></div></section>
+    <section id="manual" class="screen"><img class="art" alt="Manual do convidado"><div id="manualAreas"></div></section>
+    <section id="dresscode" class="screen"><img class="art" alt="Dress code"><div id="dressAreas"></div></section>
+    <section id="presentes" class="screen"><img class="art" alt="Sugestões de presentes"><div id="giftAreas"></div></section>
+    <button id="musicControl" type="button" aria-label="Ativar ou pausar música">♫</button>
+    <div id="infoScrim" role="dialog" aria-modal="true" aria-label="Informações do convite"><div id="infoCard"><img class="art" alt="Informações e contato"><button id="infoDismiss" class="area" type="button" aria-label="Fechar informações"><span class="sym">×</span></button><div id="infoAreas"></div></div></div>
+  </main></div>
+  <section id="editorUI" aria-label="Editor de áreas clicáveis">
+    <strong>EDITAR BOTÕES • ?editor=1</strong><button id="editMinimize" type="button">Minimizar editor</button>
+    <small class="editor-hint">Escolha a tela e o botão. Arraste a área marcada para mover e use o quadradinho amarelo para redimensionar.</small>
+    <div class="editor-group"><label for="editView">1. Tela</label><select id="editView"><option value="principal">Principal</option><option value="manual">Manual</option><option value="dresscode">Dress code</option><option value="presentes">Presentes</option><option value="info">Pop-up Info</option></select></div>
+    <div class="editor-group"><label for="editTarget">2. Botão / área de clique</label><select id="editTarget"></select></div>
+    <div class="editor-group"><label for="editAppearance">3. Aparência desse botão</label><select id="editAppearance"><option value="invisivel">Somente área de clique (invisível)</option><option value="glass">Mostrar botão Liquid Glass</option><option value="utilitario">Mostrar botão simples</option></select></div>
+    <small class="editor-hint">“Invisível” remove apenas o desenho do botão; a área continua funcionando sobre a arte.</small>
+    <button id="editAllInvisible" type="button">Deixar todos desta tela invisíveis</button>
+    <label class="editor-preview" for="editPreview"><input id="editPreview" type="checkbox"> Visualizar sem marcações de edição</label>
+    <button id="editCopy" type="button">Copiar posições + aparências</button>
+    <small class="editor-output-note">Cole os dois blocos gerados dentro de <b>window.CONFIG</b>, substituindo <b>hotspots</b> e <b>aparenciaBotoes</b>.</small>
+    <textarea id="editOutput" rows="5" readonly placeholder="O código para o config.js aparecerá aqui..."></textarea>
+  </section>
   <script src="config.js"></script>
   <script>
-    /* ========================================================================
-       ENGINE V4 MODULAR — lê tudo de config.js. Não edite por convite.
-       ======================================================================== */
-    (function(){
-      const CFG = window.CONFIG || {};
-      const C = {
-        nome: CFG.nome || "Convidado",
-        whatsapp: CFG.whatsapp || { numero: "", mensagem: "Olá!" },
-        mapa: CFG.mapa || "#",
-        telas: Object.assign({
-          video:true,
-          whatsapp:true,
-          localizacao:true,
-          presentes:true,
-          dresscode:true,
-          manual:true,
-          contagem:true
-        }, CFG.telas || {}),
-        textos: Object.assign(
-          { abrir:"Toque para abrir", pularVideo:"Pular vídeo", voltar:"Voltar", ativarMusica:"Ativar música" },
-          CFG.textos || {}
-        ),
-        tema: Object.assign(
-          { cor:"#183f87", corBotaoVoltar:"rgba(255,255,255,.76)", corTextoBotaoVoltar:"#6b3a21" },
-          CFG.tema || {}
-        ),
-        botoesVoltar: Object.assign({
-          presentes:{mostrarTexto:true,posicao:{left:3.7,top:1.5,width:20,height:6}},
-          dresscode:{mostrarTexto:true,posicao:{left:3.7,top:1.5,width:20,height:6}},
-          manual:{mostrarTexto:true,posicao:{left:3.7,top:1.5,width:20,height:6}},
-          contagem:{mostrarTexto:true,posicao:{left:3.7,top:1.5,width:20,height:6}}
-        }, CFG.botoesVoltar || {}),
-        hotspots: CFG.hotspots || {
-          confirm:{left:18.5,top:68.8,width:20.5,height:11.2},
-          map:{left:39.5,top:68.8,width:20.5,height:11.2},
-          gift:{left:60.5,top:68.8,width:18.0,height:11.2},
-          dress:{left:79.5,top:68.8,width:18.0,height:11.2},
-          manual:{left:20.0,top:82.0,width:18.0,height:10.0},
-          countdown:{left:39.5,top:82.0,width:21.0,height:10.0}
-        },
-        contagem: Object.assign({
-          dataEvento:"2026-12-20T19:30:00",
-          textoFinal:"A festa começou!",
-          corNumero:"#ffffff",
-          corLegenda:"#ffffff",
-          posicao:{left:8,top:48,width:84,height:16}
-        }, CFG.contagem || {}),
-        musica: Object.assign({ volume:0.30 }, CFG.musica || {})
+  (()=>{'use strict';
+    const C=window.CONFIG;
+    if(!C){document.body.innerHTML='<div style="padding:3rem;color:white">Arquivo config.js não encontrado.</div>';return}
+    const q=s=>document.querySelector(s), stage=q('#stage'), main=q('#mainAreas');
+    const F=C.funcionalidades||{}, T=C.textos||{}, H=C.hotspots||{};
+    const mainKeys=['confirm','map','gift','dress','manual','album'];
+    const areaNames={confirm:'Confirmar presença',map:'Localização',gift:'Presentes',dress:'Dress code',manual:'Manual do convidado',album:'Álbum',info:'Informações (i)',pix:'Copiar Pix',voltarManual:'Voltar (Manual)',voltarDress:'Voltar (Dress code)',voltarPresentes:'Voltar (Presentes)',contatoInfo:'Contato (Info)',fecharInfo:'Fechar Info'};
+    function defaultAppearance(key){
+      if(mainKeys.includes(key))return C.principal?.estiloBotoes==='invisivel'?'invisivel':'glass';
+      if(key==='info')return C.principal?.infoEstilo==='invisivel'?'invisivel':'glass';
+      if(key==='pix')return C.botoesNasArtes?.mostrarPix===false?'invisivel':'utilitario';
+      if(key.startsWith('voltar'))return C.botoesNasArtes?.mostrarVoltar===false?'invisivel':'utilitario';
+      if(key==='contatoInfo')return C.botoesNasArtes?.mostrarContatoInfo===true?'utilitario':'invisivel';
+      if(key==='fecharInfo')return C.botoesNasArtes?.mostrarFecharInfo===false?'invisivel':'glass';
+      return 'invisivel';
+    }
+    const appearances={};
+    for(const key of Object.keys(areaNames)){
+      const val=C.aparenciaBotoes?.[key];
+      appearances[key]=['invisivel','glass','utilitario'].includes(val)?val:defaultAppearance(key);
+    }
+    const areaElements=new Map();
+    const appearanceClass=key=>({invisivel:'transparent',glass:'glass',utilitario:'utility'})[appearances[key]]||'transparent';
+    function updateAreaAppearance(key){
+      for(const el of areaElements.get(key)||[]){
+        el.classList.remove('transparent','glass','utility');el.classList.add(appearanceClass(key));
+      }
+    }
+    const flags={...F,info:true};const music=new Audio();music.loop=true;music.preload='none';music.volume=Math.max(0,Math.min(1,Number(C.midia?.volume??.5)));
+    const edit=new URLSearchParams(location.search).get('editor')==='1';
+    let current='carta',audioEnabled=false,videoPlaying=false,drag=null;
+    const icons={confirm:'✓',map:'⌖',manual:'☰',dress:'✧',gift:'♢',album:'▤',info:'i',pix:'⧉'};
+    const labels={confirm:T.confirmar||'Confirmar presença',map:T.localizacao||'Localização',manual:T.manual||'Manual',dress:T.dresscode||'Dress code',gift:T.presentes||'Presentes',album:T.album||'Álbum',info:'Info',pix:C.pix?.texto||'Copiar Pix'};
+    const actions={confirm:()=>openWhatsApp(C.whatsapp),map:()=>openURL(C.mapa),manual:()=>show('manual'),dress:()=>show('dresscode'),gift:()=>show('presentes'),album:()=>openURL(C.album?.link||'album/'),info:()=>openInfo(),pix:()=>copyPix(),voltarManual:()=>show('principal'),voltarDress:()=>show('principal'),voltarPresentes:()=>show('principal'),contatoInfo:()=>openWhatsApp(C.contatoStudio),fecharInfo:()=>closeInfo()};
+    document.title=`Convite ${C.nome||'Especial'} | Premium Invites`;
+    const root=document.documentElement.style;
+    for(const [name,val] of Object.entries({fundo:C.tema?.corFundo,destaque:C.tema?.corDestaque,texto:C.tema?.corTexto,vidro:C.tema?.vidro,borda:C.tema?.bordaVidro}))if(val)root.setProperty('--'+name,val);
+    document.querySelector('meta[name="theme-color"]').content=C.tema?.corFundo||'#0d1b35';
+    const artMap={carta:'carta',principal:'principal',manual:'manual',dresscode:'dresscode',presentes:'presentes'};
+    for(const [screen,key] of Object.entries(artMap)){const img=q('#'+screen+' .art');if(img)img.src=C.artes?.[key]||''}
+    q('#infoCard .art').src=C.artes?.info||'';
+    q('#coverPrompt').textContent=T.abrir||'Toque para abrir';q('#skipVideo').textContent=T.pularVideo||'Pular vídeo';
+    if(F.musica&&C.artes?.musica){music.src=C.artes.musica;q('#musicControl').style.display='grid'}
+    const video=q('#openingVideo');if(F.video&&C.artes?.video){video.src=C.artes.video;video.muted=C.midia?.videoMudo!==false;q('#skipVideo').hidden=C.midia?.mostrarPularVideo===false}
+    const defaultPos={confirm:{left:8,top:62,width:24,height:13.5},map:{left:38,top:62,width:24,height:13.5},gift:{left:68,top:62,width:24,height:13.5},dress:{left:23,top:77,width:24,height:13.5},manual:{left:53,top:77,width:24,height:13.5},info:{left:44,top:91,width:12,height:6.75},album:{left:38,top:80,width:24,height:13.5},pix:{left:23,top:80,width:54,height:7},voltarManual:{left:22,top:88,width:56,height:7},voltarDress:{left:22,top:88,width:56,height:7},voltarPresentes:{left:22,top:88,width:56,height:7},contatoInfo:{left:17,top:78,width:66,height:10},fecharInfo:{left:84,top:3,width:12,height:9},contador:{left:20,top:46,width:60,height:9}};
+    const places=JSON.parse(JSON.stringify({...defaultPos,...H}));
+    const clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
+    const pos=(el,key)=>{const p=places[key]||defaultPos[key];if(!p)return;for(const v of ['left','top','width','height'])el.style[v]=Number(p[v])+'%'};
+    function applyPos(el,key,p){places[key]={left:Math.round(p.left*100)/100,top:Math.round(p.top*100)/100,width:Math.round(p.width*100)/100,height:Math.round(p.height*100)/100};pos(el,key)}
+    function safeURL(url){if(typeof url!=='string'||!url.trim())return null;try{const u=new URL(url,location.href);return ['https:','http:'].includes(u.protocol)?u.href:null}catch{return null}}
+    function openURL(url){const safe=safeURL(url);if(!safe){toast('Link ainda não configurado no config.js');return}window.open(safe,'_blank','noopener,noreferrer')}
+    function openWhatsApp(data){const number=String(data?.numero||'').replace(/\D/g,'');if(number.length<10){toast('WhatsApp ainda não configurado no config.js');return}openURL('https://wa.me/'+number+'?text='+encodeURIComponent(data?.mensagem||''))}
+    async function copyPix(){const key=C.pix?.chave?.trim();if(!key){toast('Chave Pix não configurada');return}try{await navigator.clipboard.writeText(key);toast('Chave Pix copiada!')}catch{const t=document.createElement('textarea');t.value=key;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();toast('Chave Pix copiada!')}}
+    function toast(message){let n=document.querySelector('.notice');if(n)n.remove();n=document.createElement('div');n.className='notice';n.textContent=message;stage.appendChild(n);setTimeout(()=>n.remove(),3000)}
+    function show(id){if(edit&&current!==id)closeInfo();for(const s of document.querySelectorAll('.screen'))s.classList.toggle('active',s.id===id);current=id;videoPlaying=id==='videoScreen';if(!videoPlaying)video.pause()}
+    function openInfo(){q('#infoScrim').classList.add('open');q('#infoDismiss').focus()}
+    function closeInfo(){q('#infoScrim').classList.remove('open')}
+    async function startMusic(){if(!F.musica||!music.src)return;try{await music.play();audioEnabled=true;q('#musicControl').textContent='♫'}catch{q('#musicControl').textContent='♪'}}
+    function enter(){startMusic();if(F.video&&video.src){show('videoScreen');video.currentTime=0;video.play().catch(()=>{show('principal')})}else show('principal')}
+    q('#openCover').onclick=enter;q('#skipVideo').onclick=()=>show('principal');video.addEventListener('ended',()=>show('principal'));video.addEventListener('error',()=>{if(current==='videoScreen')show('principal')});
+    q('#musicControl').onclick=()=>{if(music.paused){startMusic()}else{music.pause();audioEnabled=false;q('#musicControl').textContent='♪'}};
+    q('#infoDismiss').onclick=()=>{if(!edit)closeInfo()};q('#infoScrim').addEventListener('click',e=>{if(e.target===q('#infoScrim'))closeInfo()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeInfo()});
+    function registerArea(el,key){
+      el.dataset.key=key;el.dataset.editor=areaNames[key]||key;
+      el.classList.add(appearanceClass(key));
+      if(!areaElements.has(key))areaElements.set(key,[]);
+      areaElements.get(key).push(el);
+      if(edit){const h=document.createElement('span');h.className='resize-handle';h.setAttribute('aria-hidden','true');el.append(h)}
+      pos(el,key);return el;
+    }
+    function makeArea(key,parent,{label='',symbol='',cls='',action=null}={}){
+      const el=document.createElement('button');el.type='button';el.className='area '+cls;el.setAttribute('aria-label',label||key);
+      if(symbol){const span=document.createElement('span');span.className='sym';span.textContent=symbol;el.append(span)}
+      if(label && key!=='info' && key!=='fecharInfo' && (!mainKeys.includes(key)||C.principal?.mostrarRotulos!==false)){
+        const span=document.createElement('span');span.className='lbl';span.textContent=label;el.append(span);
+      }
+      el.addEventListener('click',e=>{if(edit){e.preventDefault();return}const fn=action||actions[key];if(fn)fn()});
+      parent.append(el);return registerArea(el,key)
+    }
+    const mainOpts=[['confirm',flags.confirmar],['map',flags.localizacao],['gift',flags.presentes],['dress',flags.dresscode],['manual',flags.manual],['album',Boolean(C.album?.ativo)]];
+    const active=mainOpts.filter(([,on])=>on).map(([key])=>key);
+    function automaticPositions(items){const w=Number(C.principal?.tamanhoGlass)||23;const gap=4;const top=Number(C.principal?.topoGlass)||61;const vh=w*9/16;const groups=[];if(items.length===4){groups.push(items.slice(0,2),items.slice(2))}else{for(let i=0;i<items.length;i+=3)groups.push(items.slice(i,i+3))}const nrows=groups.length;let r=0;for(const group of groups){const span=group.length*w+(group.length-1)*gap;const start=(100-span)/2;for(let i=0;i<group.length;i++){places[group[i]]={left:start+i*(w+gap),top:top+r*(vh+2.2),width:w,height:vh}}r++}return nrows}
+    // "manual" preserva exatamente os hotspots salvos em config.js.
+    if(C.principal?.layout==='automatico')automaticPositions(active);
+    for(const key of active)makeArea(key,main,{label:labels[key],symbol:icons[key]});
+    if(flags.pix&&C.pix?.tela==='principal')makeArea('pix',main,{label:C.pix?.texto||'Copiar chave Pix'});
+    makeArea('info',main,{label:'Informações',symbol:'i',cls:'info-button'});
+    const addBack=(id,key)=>makeArea(key,q('#'+id+'Areas'),{label:T.voltar||'Voltar'});
+    for(const [name,key,enabled] of [['manual','voltarManual',flags.manual],['dress','voltarDress',flags.dresscode],['gift','voltarPresentes',flags.presentes]])if(enabled)addBack(name,key);
+    if(flags.pix&&C.pix?.tela==='presentes'&&flags.presentes)makeArea('pix',q('#giftAreas'),{label:C.pix?.texto||'Copiar chave Pix'});
+    makeArea('contatoInfo',q('#infoAreas'),{label:'Falar com o estúdio'});
+    const infoDismiss=q('#infoDismiss');
+    registerArea(infoDismiss,'fecharInfo');
+    infoDismiss.addEventListener('click',e=>{if(edit)e.preventDefault()});
+    function placeCountdown(){const t=document.createElement('div');t.className='area';t.dataset.key='contador';const c=document.createElement('div');c.className='countdown';t.append(c);main.append(t);pos(t,'contador');t.style.pointerEvents='none';if(C.contagem?.corTexto)c.style.color=C.contagem.corTexto;const deadline=new Date(C.dataEvento).getTime();function tick(){const ms=deadline-Date.now();if(!Number.isFinite(ms)){c.textContent='Data não configurada';return}if(ms<=0){c.textContent=C.contagem?.textoFinal||'A festa começou!';return}const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);c.textContent=`${d}d  ${String(h).padStart(2,'0')}h  ${String(m).padStart(2,'0')}m  ${String(s).padStart(2,'0')}s`}tick();setInterval(tick,1000)}
+    if(flags.contagem)placeCountdown();
+    if(flags.carta)show('carta');else show('principal');
+    // EDITOR: posições e aparência separadas. Nada é salvo até copiar para o config.js.
+    if(edit){
+      document.body.classList.add('editor-on');q('#editorUI').classList.add('open');
+      const view=q('#editView'), targetPicker=q('#editTarget'), appearancePicker=q('#editAppearance');
+      let selectedKey=null;
+      const areasInView=()=>{
+        const name=view.value, holder=name==='principal'?main:name==='info'?q('#infoCard'):q('#'+(name==='dresscode'?'dress':name==='presentes'?'gift':'manual')+'Areas');
+        return [...holder.querySelectorAll('.area[data-key]')].filter(el=>el.dataset.key!=='contador');
       };
-
-      // Compatibilidade: aceita "contagem" ou "countdown" dentro de hotspots.
-      // O nome oficial usado pela Engine é "countdown".
-      if(C.hotspots.contagem && !C.hotspots.countdown){
-        C.hotspots.countdown = C.hotspots.contagem;
-      }
-      delete C.hotspots.contagem;
-
-      // ---- APLICAÇÃO DO CONFIG NO DOM ------------------------------------
-      document.title = "Convite " + C.nome;
-      const themeMeta = document.querySelector('meta[name="theme-color"]');
-      if(themeMeta) themeMeta.setAttribute("content", C.tema.cor);
-      const root = document.documentElement;
-      root.style.setProperty("--back-bg", C.tema.corBotaoVoltar);
-      root.style.setProperty("--back-color", C.tema.corTextoBotaoVoltar);
-      root.style.setProperty("--count-number", C.contagem.corNumero);
-      root.style.setProperty("--count-label", C.contagem.corLegenda);
-
-      // Textos dos botões
-      const tapBtn = document.getElementById("tapBtn");
-      const skipBtn = document.getElementById("skipBtn");
-      const backBtn = document.getElementById("backBtn");
-      const musicUnlock = document.getElementById("musicUnlock");
-      if(tapBtn) tapBtn.textContent = C.textos.abrir;
-      if(skipBtn) skipBtn.textContent = C.textos.pularVideo;
-      if(backBtn) backBtn.textContent = C.textos.voltar;
-      if(document.getElementById("dressBackBtn")) document.getElementById("dressBackBtn").textContent = C.textos.voltar;
-      if(document.getElementById("manualBackBtn")) document.getElementById("manualBackBtn").textContent = C.textos.voltar;
-      if(document.getElementById("countdownBackBtn")) document.getElementById("countdownBackBtn").textContent = C.textos.voltar;
-      if(musicUnlock) musicUnlock.textContent = C.textos.ativarMusica;
-
-      // Telas ligáveis/desligáveis
-      const hasVideo = !!C.telas.video;
-      const hasWhatsapp = !!C.telas.whatsapp;
-      const hasMap = !!C.telas.localizacao;
-      const hasGift = !!C.telas.presentes;
-      const hasDress = !!C.telas.dresscode;
-      const hasManual = !!C.telas.manual;
-      const hasCountdown = !!C.telas.contagem;
-
-      const featureEnabled = {
-        confirm: hasWhatsapp,
-        map: hasMap,
-        gift: hasGift,
-        dress: hasDress,
-        info: !!C.telas.info,
-        manual: hasManual,
-        countdown: hasCountdown,
-        counter: hasCountdown,
-        backGift: hasGift,
-        backDress: hasDress,
-        backManual: hasManual,
-        backCountdown: hasCountdown
+      const selectKey=key=>{
+        selectedKey=key;
+        for(const el of stage.querySelectorAll('.area[data-key]'))el.dataset.selected=String(el.dataset.key===key);
+        if(key){targetPicker.value=key;appearancePicker.value=appearances[key]||'invisivel';appearancePicker.disabled=false;}
+        else{appearancePicker.value='invisivel';appearancePicker.disabled=true;}
       };
-
-      // Hotspots (com override opcional do localStorage, para o editor)
-      const STORAGE_KEY = "gabrielle-hotspots-v1";
-      const $ = (id)=>document.getElementById(id);
-      const buttons = {
-        confirm: document.getElementById("confirmBtn"),
-        map: document.getElementById("mapBtn"),
-        gift: document.getElementById("giftBtn"),
-        dress: document.getElementById("dressBtn"),
-        info: $("infoBtn"),
-        manual: document.getElementById("manualBtn"),
-        countdown: document.getElementById("countdownBtn"),
-        counter: document.getElementById("countdownBox"),
-        backGift: document.getElementById("backBtn"),
-        backDress: document.getElementById("dressBackBtn"),
-        backManual: document.getElementById("manualBackBtn"),
-        backCountdown: document.getElementById("countdownBackBtn")
+      const refreshTargets=(preferred)=>{
+        const elements=areasInView(), keys=[...new Set(elements.map(el=>el.dataset.key))];
+        targetPicker.replaceChildren();
+        for(const key of keys){const option=document.createElement('option');option.value=key;option.textContent=areaNames[key]||key;targetPicker.append(option)}
+        targetPicker.disabled=!keys.length;
+        selectKey(keys.includes(preferred)?preferred:keys[0]||null);
       };
-      let HOTSPOTS = {};
-      Object.entries(C.hotspots || {}).forEach(([key,value])=>{
-        if(featureEnabled[key]) HOTSPOTS[key] = JSON.parse(JSON.stringify(value));
-      });
-      if(hasCountdown) HOTSPOTS.counter = JSON.parse(JSON.stringify(C.contagem.posicao));
-      if(hasGift) HOTSPOTS.backGift = JSON.parse(JSON.stringify((C.botoesVoltar.presentes||{}).posicao || {left:3.7,top:1.5,width:20,height:6}));
-      if(hasDress) HOTSPOTS.backDress = JSON.parse(JSON.stringify((C.botoesVoltar.dresscode||{}).posicao || {left:3.7,top:1.5,width:20,height:6}));
-      if(hasManual) HOTSPOTS.backManual = JSON.parse(JSON.stringify((C.botoesVoltar.manual||{}).posicao || {left:3.7,top:1.5,width:20,height:6}));
-      if(hasCountdown) HOTSPOTS.backCountdown = JSON.parse(JSON.stringify((C.botoesVoltar.contagem||{}).posicao || {left:3.7,top:1.5,width:20,height:6}));
-
-      // O editor só reaplica posições salvas para recursos que continuam ativos.
-      // Assim um botão desativado no config.js nunca reaparece pelo localStorage.
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-        Object.entries(saved).forEach(([key,value])=>{
-          if(featureEnabled[key] && HOTSPOTS[key]) HOTSPOTS[key] = value;
-        });
-      } catch(e){}
-
-      // Remove de verdade os hotspots e telas desativados.
-      $("showBackText").addEventListener("change",()=>{
-        if(!selected.startsWith("back")) return;
-        backTextConfig[selected] = $("showBackText").checked;
-        applyBackText(); exportAreas();
-      });
-
-      Object.entries(buttons).forEach(([key,el])=>{
-        if(el && !featureEnabled[key]) el.remove();
-      });
-      if(!hasGift) $("giftScreen")?.remove();
-      if(!hasDress) $("dressScreen")?.remove();
-      if(!hasManual) $("manualScreen")?.remove();
-      if(!hasCountdown) $("countdownScreen")?.remove();
-
-      const backTextConfig = {
-        backGift: (C.botoesVoltar.presentes||{}).mostrarTexto !== false,
-        backDress: (C.botoesVoltar.dresscode||{}).mostrarTexto !== false,
-        backManual: (C.botoesVoltar.manual||{}).mostrarTexto !== false,
-        backCountdown: (C.botoesVoltar.contagem||{}).mostrarTexto !== false
+      const switchView=()=>{
+        const name=view.value;
+        if(name==='info'){show('principal');openInfo()}
+        else{closeInfo();show(name)}
+        refreshTargets();
       };
-      function applyBackText(){
-        ["backGift","backDress","backManual","backCountdown"].forEach(key=>{
-          const el=buttons[key]; if(!el) return;
-          el.classList.toggle("text-hidden", !backTextConfig[key]);
-          el.setAttribute("aria-label", C.textos.voltar);
-          el.textContent = backTextConfig[key] ? C.textos.voltar : "";
-          if(document.body.classList.contains("editor-on") && !el.querySelector(".resize")){ const r=document.createElement("span"); r.className="resize"; el.appendChild(r); }
-        });
-      }
-
-      function applyHotspots(){
-        Object.entries(HOTSPOTS).forEach(([key,v])=>{
-          const el = buttons[key]; if(!el || !featureEnabled[key] || !document.body.contains(el)) return;
-          el.style.left = v.left + "%"; el.style.top = v.top + "%";
-          el.style.width = v.width + "%"; el.style.height = v.height + "%";
-        });
-        applyBackText();
-        updateCountdownScale();
-        exportAreas();
-      }
-
-      function updateCountdownScale(){
-        const box = $("countdownBox");
-        if(!box || !document.body.contains(box)) return;
-
-        const rect = box.getBoundingClientRect();
-        if(!rect.width || !rect.height) return;
-
-        // Escala tipografia e espaçamentos proporcionalmente ao próprio bloco.
-        // Assim, ao diminuir o contador no editor, tudo reduz junto sem se sobrepor.
-        const cellWidth = rect.width / 5;
-        const valueSize = Math.max(9, Math.min(cellWidth * 0.47, rect.height * 0.42));
-        const labelSize = Math.max(5, Math.min(cellWidth * 0.17, rect.height * 0.14));
-        const gap = Math.max(2, Math.min(cellWidth * 0.08, 10));
-        const labelGap = Math.max(2, Math.min(rect.height * 0.045, 7));
-        const padding = Math.max(2, Math.min(rect.height * 0.055, 10));
-
-        box.style.setProperty("--count-value-size", valueSize + "px");
-        box.style.setProperty("--count-label-size", labelSize + "px");
-        box.style.setProperty("--count-gap", gap + "px");
-        box.style.setProperty("--count-label-gap", labelGap + "px");
-        box.style.setProperty("--count-padding", padding + "px");
-      }
-
-      const buildScreens = ()=>{
-        const list = ["opening"];
-        if(hasVideo) list.push("videoScreen");
-        list.push("mainScreen");
-        if(hasGift) list.push("giftScreen");
-        if(hasDress) list.push("dressScreen");
-        if(hasManual) list.push("manualScreen");
-        if(hasCountdown) list.push("countdownScreen");
-        return list.map($);
+      view.addEventListener('change',switchView);
+      targetPicker.addEventListener('change',()=>selectKey(targetPicker.value));
+      appearancePicker.addEventListener('change',()=>{
+        if(!selectedKey)return;
+        appearances[selectedKey]=appearancePicker.value;
+        updateAreaAppearance(selectedKey);
+      });
+      q('#editAllInvisible').addEventListener('click',()=>{
+        for(const el of areasInView()){
+          appearances[el.dataset.key]='invisivel';
+          updateAreaAppearance(el.dataset.key);
+        }
+        if(selectedKey)appearancePicker.value='invisivel';
+      });
+      q('#editPreview').addEventListener('change',e=>document.body.classList.toggle('editor-preview-mode',e.target.checked));
+      switchView();
+      q('#editMinimize').onclick=()=>{
+        const collapsed=q('#editorUI').classList.toggle('editor-collapsed');
+        q('#editMinimize').textContent=collapsed?'Expandir editor':'Minimizar editor';
       };
-      const screens = buildScreens();
-      const video = $("videoPlayer");
-      const music = $("music");
-
-      if(window.ResizeObserver && $("countdownBox")){
-        const countdownResizeObserver = new ResizeObserver(updateCountdownScale);
-        countdownResizeObserver.observe($("countdownBox"));
-      }
-      window.addEventListener("resize", updateCountdownScale);
-
-      function show(id){
-        screens.forEach(s=>{ if(s) s.classList.remove("active","fade-in","fade-out"); });
-        const next = $(id); if(!next) return;
-        next.classList.add("active");
-        if(id === "mainScreen") next.classList.add("fade-in");
-        if(id === "countdownScreen") requestAnimationFrame(updateCountdownScale);
-      }
-
-      // ---- MÚSICA (desbloqueio no toque, compatível com iPhone) ----------
-      const MUSIC_VOLUME = Math.max(0, Math.min(1, C.musica.volume || 0));
-      let musicStarted = false, musicFadeTimer = null;
-      function fadeMusicTo(target){
-        clearInterval(musicFadeTimer);
-        music.volume = Math.min(music.volume || 0.001, target);
-        musicFadeTimer = setInterval(()=>{
-          music.volume = Math.min(target, (music.volume || 0) + 0.025);
-          if(music.volume >= target) clearInterval(musicFadeTimer);
-        }, 120);
-      }
-      async function startMusic(force){
-        try{
-          // Se a música já estiver tocando, mantém a reprodução contínua.
-          if(musicStarted && !music.paused){
-            document.body.classList.remove("need-music");
-            return true;
-          }
-
-          music.muted = false;
-          // Começa praticamente inaudível para evitar um pico de volume no iPhone
-          // antes de aplicar o volume configurado.
-          music.volume = 0.001;
-          await music.play();
-
-          // Confirma que o navegador realmente iniciou a reprodução.
-          await new Promise(resolve => setTimeout(resolve, 180));
-          if(music.paused){
-            throw new Error("A reprodução da música foi bloqueada.");
-          }
-
-          musicStarted = true;
-          document.body.classList.remove("need-music");
-          fadeMusicTo(MUSIC_VOLUME);
-          return true;
-        }catch(e){
-          musicStarted = false;
-
-          // Só mostra o botão quando a tentativa realmente falhar.
-          document.body.classList.add("need-music");
-          return false;
-        }
-      }
-      function ensureMusicButton(){
-        if(!musicStarted || music.paused){
-          document.body.classList.add("need-music");
-        }
-      }
-
-      // ---- FLUXO ENTRE TELAS ---------------------------------------------
-      function goMain(){
-        if($("mainScreen").classList.contains("active")) return;
-        if(hasVideo) video.pause();
-
-        const openMain = ()=>{
-          show("mainScreen");
-
-          // Só tenta iniciar novamente se a música realmente estiver parada.
-          // Assim ela continua do ponto atual ao sair do vídeo.
-          if(!musicStarted || music.paused){
-            startMusic(true).then((ok)=>{
-              if(!ok) document.body.classList.add("need-music");
-            });
-          }
-        };
-
-        if(hasVideo){
-          $("videoScreen").classList.add("fade-out");
-          setTimeout(openMain, 520);
-        } else {
-          openMain();
-        }
-      }
-
-      // Toque na abertura: chama música e vídeo imediatamente no mesmo gesto.
-      // Isso aumenta a compatibilidade com Safari/iPhone.
-      $("opening").addEventListener("click", ()=>{
-        // Começa sempre com o botão escondido.
-        // Ele só aparece quando a tentativa de tocar o MP3 realmente falhar.
-        document.body.classList.remove("need-music");
-
-        if(hasVideo){
-          show("videoScreen");
-          video.volume = 1;
-
-          // Música e vídeo são solicitados imediatamente no mesmo gesto.
-          const musicPromise = startMusic(false);
-          const videoPromise = video.play();
-
-          Promise.resolve(musicPromise).then((ok)=>{
-            if(!ok) document.body.classList.add("need-music");
-          });
-
-          Promise.resolve(videoPromise)
-            .catch(()=>{
-              goMain();
-              ensureMusicButton();
-            });
-        } else {
-          startMusic(false).then((ok)=>{
-            if(!ok) document.body.classList.add("need-music");
-          });
-          goMain();
-        }
-      }, {once:true});
-
-      if(hasVideo){
-        video.addEventListener("ended", goMain);
-        video.addEventListener("error", goMain);
-        $("skipBtn").addEventListener("click", goMain);
-      }
-
-      // ---- BOTÕES DA TELA PRINCIPAL --------------------------------------
-      if(hasWhatsapp && $("confirmBtn")){
-        $("confirmBtn").addEventListener("click", (e)=>{
-          if(document.body.classList.contains("editor-on")) return;
-          e.preventDefault(); e.stopPropagation();
-          const num = (C.whatsapp.numero || "").replace(/\D/g,"");
-          const msg = encodeURIComponent(C.whatsapp.mensagem || "");
-          window.open("https://wa.me/" + num + "?text=" + msg, "_blank");
-        });
-      }
-      if(hasMap && $("mapBtn")){
-        $("mapBtn").addEventListener("click", (e)=>{
-          if(document.body.classList.contains("editor-on")) return;
-          e.preventDefault(); e.stopPropagation();
-          window.open(C.mapa || "#", "_blank");
-        });
-      }
-      if(hasGift && $("giftBtn")){
-        $("giftBtn").addEventListener("click", (e)=>{
-          if(document.body.classList.contains("editor-on")) return;
-          e.preventDefault(); e.stopPropagation();
-          show("giftScreen");
-        });
-        $("backBtn")?.addEventListener("click", ()=> show("mainScreen"));
-      }
-      if(hasDress && $("dressBtn")){
-        $("dressBtn").addEventListener("click", (e)=>{
-          if(document.body.classList.contains("editor-on")) return;
-          e.preventDefault(); e.stopPropagation();
-          show("dressScreen");
-        });
-        $("dressBackBtn")?.addEventListener("click", ()=> show("mainScreen"));
-      }
-      $("infoBtn")?.addEventListener("click", () => {
-        if (!document.body.classList.contains("editor-on")) $("infoPopup").showModal();
-      });
-      $("closeInfo").onclick = () => $("infoPopup").close();
-      $("studioLink").href = "https://wa.me/" + CFG.whatsappStudio;
-      $("pixBtn")?.addEventListener("click", async () => {
-        if (document.body.classList.contains("editor-on")) return;
-        try {
-          await navigator.clipboard.writeText(CFG.pix);
-          alert("Chave Pix copiada!");
-        } catch {
-          prompt("Copie a chave Pix:", CFG.pix);
-        }
-      });
-      if(hasManual && $("manualBtn")){
-        $("manualBtn").addEventListener("click", (e)=>{
-          if(document.body.classList.contains("editor-on")) return;
-          e.preventDefault(); e.stopPropagation();
-          show("manualScreen");
-        });
-        $("manualBackBtn")?.addEventListener("click", ()=> show("mainScreen"));
-      }
-      if(hasCountdown && $("countdownBtn")){
-        $("countdownBtn").addEventListener("click", (e)=>{
-          if(document.body.classList.contains("editor-on")) return;
-          e.preventDefault(); e.stopPropagation();
-          show("countdownScreen");
-          updateCountdown();
-        });
-        $("countdownBackBtn")?.addEventListener("click", ()=> show("mainScreen"));
-      }
-      musicUnlock.addEventListener("click", async()=>{
-        document.body.classList.remove("need-music");
-        const ok = await startMusic(true);
-        if(!ok) document.body.classList.add("need-music");
-      });
-      document.addEventListener("visibilitychange", ()=>{
-        if(!document.hidden && musicStarted && music.paused) startMusic(false);
-      });
-
-      // ---- CONTAGEM REGRESSIVA ---------------------------------------------
-      let countdownTimer = null;
-      function pad2(n){ return String(Math.max(0, n)).padStart(2, "0"); }
-      function addMonthsClamped(date, months){
-        const d = new Date(date);
-        const originalDay = d.getDate();
-        d.setDate(1);
-        d.setMonth(d.getMonth() + months);
-        const lastDay = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
-        d.setDate(Math.min(originalDay, lastDay));
-        return d;
-      }
-      function calendarDiff(now, target){
-        if(target <= now) return {months:0,days:0,hours:0,minutes:0,seconds:0,ended:true};
-        let months = (target.getFullYear()-now.getFullYear())*12 + target.getMonth()-now.getMonth();
-        let cursor = addMonthsClamped(now, months);
-        if(cursor > target){ months--; cursor = addMonthsClamped(now, months); }
-        let ms = target - cursor;
-        const days = Math.floor(ms/86400000); ms %= 86400000;
-        const hours = Math.floor(ms/3600000); ms %= 3600000;
-        const minutes = Math.floor(ms/60000); ms %= 60000;
-        const seconds = Math.floor(ms/1000);
-        return {months,days,hours,minutes,seconds,ended:false};
-      }
-      function updateCountdown(){
-        if(!hasCountdown) return;
-        const target = new Date(C.contagem.dataEvento);
-        const box = $("countdownBox");
-        if(Number.isNaN(target.getTime())){
-          box.innerHTML = '<div class="countdown-message">Confira a data no config.js</div>';
-          return;
-        }
-        const diff = calendarDiff(new Date(), target);
-        if(diff.ended){
-          box.innerHTML = '<div class="countdown-message"></div>';
-          box.querySelector(".countdown-message").textContent = C.contagem.textoFinal || "A festa começou!";
-          return;
-        }
-        const values = {
-          countMonths: diff.months,
-          countDays: diff.days,
-          countHours: diff.hours,
-          countMinutes: diff.minutes,
-          countSeconds: diff.seconds
-        };
-        Object.entries(values).forEach(([id,value])=>{ const el=$(id); if(el) el.textContent=pad2(value); });
-      }
-      if(hasCountdown){
-        updateCountdown();
-        countdownTimer = setInterval(updateCountdown, 1000);
-      }
-
-      // ====================================================================
-      // EDITOR VISUAL (?editor=1) — mostra somente recursos ativos
-      // ====================================================================
-      const editorLabels = {
-        confirm:"WhatsApp",
-        map:"Localização",
-        gift:"Presentes",
-        dress:"Dress Code",
-        info:"Informações (página principal)",
-        manual:"Manual do Convidado",
-        countdown:"Contagem (botão)",
-        counter:"Contador (na tela)",
-        backGift:"Voltar — Presentes",
-        backDress:"Voltar — Dress Code",
-        backManual:"Voltar — Manual do Convidado",
-        backCountdown:"Voltar — Contagem"
-      };
-      const areaSelect = $("areaSelect");
-      areaSelect.innerHTML = "";
-      Object.keys(editorLabels).forEach(key=>{
-        if(!featureEnabled[key] || !HOTSPOTS[key]) return;
-        const option = document.createElement("option");
-        option.value = key;
-        option.textContent = editorLabels[key];
-        areaSelect.appendChild(option);
-      });
-      applyHotspots();
-      const params = new URLSearchParams(location.search);
-      let selected = areaSelect.value || Object.keys(HOTSPOTS)[0] || "confirm";
-
-      function editorScreenFor(key){
-        if(key === "counter" || key === "backCountdown") return "countdownScreen";
-        if(key === "backGift") return "giftScreen";
-        if(key === "backDress") return "dressScreen";
-        if(key === "backManual") return "manualScreen";
-        return "mainScreen";
-      }
-      const editorPanel = $("editorPanel");
-      const editorDragHandle = $("editorDragHandle");
-      const centerEditorBtn = $("centerEditor");
-      let editorDragState = null;
-
-      function clampEditorPanel(left, top){
-        const rect = editorPanel.getBoundingClientRect();
-        const maxLeft = Math.max(0, window.innerWidth - rect.width);
-        const maxTop = Math.max(0, window.innerHeight - rect.height);
-        return { left: Math.max(0, Math.min(maxLeft, left)), top: Math.max(0, Math.min(maxTop, top)) };
-      }
-
-      function setEditorPanelPosition(left, top){
-        const pos = clampEditorPanel(left, top);
-        editorPanel.style.left = pos.left + "px";
-        editorPanel.style.top = pos.top + "px";
-        editorPanel.style.right = "auto";
-        editorPanel.style.bottom = "auto";
-        editorPanel.style.margin = "0";
-      }
-
-      function centerEditorPanel(){
-        editorPanel.style.left = "12px";
-        editorPanel.style.right = "12px";
-        editorPanel.style.top = "12px";
-        editorPanel.style.bottom = "auto";
-        editorPanel.style.margin = "auto";
-      }
-
-      editorDragHandle?.addEventListener("pointerdown", (e)=>{
-        if(e.target.closest("button")) return;
+      stage.addEventListener('pointerdown',e=>{
+        if(q('#editPreview').checked)return;
+        const target=e.target.closest('.area[data-key]');
+        if(!target||target.dataset.key==='contador')return;
         e.preventDefault();
-        const rect = editorPanel.getBoundingClientRect();
-        editorDragState = { pointerId:e.pointerId, startX:e.clientX, startY:e.clientY, left:rect.left, top:rect.top };
-        editorPanel.classList.add("dragging");
-        editorDragHandle.setPointerCapture(e.pointerId);
+        const key=target.dataset.key;
+        if(!areasInView().includes(target))return;
+        selectKey(key);
+        const rect=(target.closest('#infoCard')||stage).getBoundingClientRect();
+        const p=places[key];if(!p)return;
+        const resize=!!e.target.closest('.resize-handle');
+        drag={target,key,rect,px:e.clientX,py:e.clientY,start:{...p},resize};
+        target.setPointerCapture(e.pointerId);
       });
-
-      editorDragHandle?.addEventListener("pointermove", (e)=>{
-        if(!editorDragState || e.pointerId !== editorDragState.pointerId) return;
-        setEditorPanelPosition(editorDragState.left + (e.clientX-editorDragState.startX), editorDragState.top + (e.clientY-editorDragState.startY));
+      stage.addEventListener('pointermove',e=>{
+        if(!drag)return;e.preventDefault();
+        const d=drag,dx=(e.clientX-d.px)/d.rect.width*100,dy=(e.clientY-d.py)/d.rect.height*100,p={...d.start};
+        if(d.resize){p.width=clamp(d.start.width+dx,5,100-d.start.left);p.height=clamp(d.start.height+dy,4,100-d.start.top)}
+        else{p.left=clamp(d.start.left+dx,0,100-p.width);p.top=clamp(d.start.top+dy,0,100-p.height)}
+        applyPos(d.target,d.key,p);
       });
-
-      function stopEditorDrag(e){
-        if(!editorDragState || (e && e.pointerId !== editorDragState.pointerId)) return;
-        editorDragState = null;
-        editorPanel.classList.remove("dragging");
-      }
-      editorDragHandle?.addEventListener("pointerup", stopEditorDrag);
-      editorDragHandle?.addEventListener("pointercancel", stopEditorDrag);
-      centerEditorBtn?.addEventListener("click", centerEditorPanel);
-      window.addEventListener("resize", ()=>{
-        if(editorPanel.style.right === "auto"){
-          const rect = editorPanel.getBoundingClientRect();
-          setEditorPanelPosition(rect.left, rect.top);
-        }
-      });
-
-      function openEditor(){ show(editorScreenFor(selected)); document.body.classList.add("editor-on","can-edit"); selectArea(selected); }
-      function closeEditor(){ document.body.classList.remove("editor-on"); }
-      $("editOpen").addEventListener("click", openEditor);
-      $("closeEditor").addEventListener("click", closeEditor);
-      if(params.has("editor")) openEditor();
-      $("areaSelect").addEventListener("change", e=>selectArea(e.target.value));
-
-      function selectArea(key){
-        if(!HOTSPOTS[key] || !featureEnabled[key]) return;
-        selected = key; $("areaSelect").value = key;
-        if(document.body.classList.contains("editor-on")) show(editorScreenFor(key));
-        Object.values(buttons).forEach(b=>b.classList.remove("selected"));
-        if(buttons[key]) buttons[key].classList.add("selected");
-        const isBack = key.startsWith("back");
-        $("backTextRow").style.display = isBack ? "flex" : "none";
-        if(isBack) $("showBackText").checked = backTextConfig[key] !== false;
-        fillInputs();
-      }
-      function fillInputs(){
-        const v = HOTSPOTS[selected] || {left:0,top:0,width:0,height:0};
-        $("inpL").value = v.left; $("inpT").value = v.top;
-        $("inpW").value = v.width; $("inpH").value = v.height;
-      }
-      ["inpL","inpT","inpW","inpH"].forEach(id=>$(id).addEventListener("input",()=>{
-        HOTSPOTS[selected] = {left:+$("inpL").value, top:+$("inpT").value, width:+$("inpW").value, height:+$("inpH").value};
-        applyHotspots();
-      }));
-
-      Object.entries(buttons).forEach(([key,el])=>{
-        if(!el) return;
-        if(!el.querySelector(".resize")){
-          const resizeHandle = document.createElement("span");
-          resizeHandle.className = "resize";
-          el.appendChild(resizeHandle);
-        }
-        el.addEventListener("pointerdown", e=>{
-          if(!document.body.classList.contains("editor-on")) return;
-          e.preventDefault(); e.stopPropagation(); selectArea(key);
-          const stageEl = key === "counter" ? $("countdownStage") :
-            key === "backGift" ? $("giftStage") :
-            key === "backDress" ? $("dressStage") :
-            key === "backManual" ? $("manualStage") :
-            key === "backCountdown" ? $("countdownStage") : $("mainStage");
-          const stage = stageEl.getBoundingClientRect();
-          const start = Object.assign({x:e.clientX, y:e.clientY}, HOTSPOTS[key]);
-          const resize = e.target.classList.contains("resize");
-          el.setPointerCapture(e.pointerId);
-          function move(ev){
-            const dx = (ev.clientX-start.x)/stage.width*100;
-            const dy = (ev.clientY-start.y)/stage.height*100;
-            if(resize){
-              HOTSPOTS[key].width  = Math.max(3, Math.min(100-HOTSPOTS[key].left, start.width+dx));
-              HOTSPOTS[key].height = Math.max(3, Math.min(100-HOTSPOTS[key].top,  start.height+dy));
-            } else {
-              HOTSPOTS[key].left = Math.max(0, Math.min(100-start.width,  start.left+dx));
-              HOTSPOTS[key].top  = Math.max(0, Math.min(100-start.height, start.top+dy));
-            }
-            applyHotspots(); fillInputs();
-          }
-          function up(){ el.removeEventListener("pointermove",move); el.removeEventListener("pointerup",up); }
-          el.addEventListener("pointermove",move); el.addEventListener("pointerup",up);
-        });
-      });
-
-      $("saveAreas").addEventListener("click",()=>{
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(HOTSPOTS));
-        alert("Áreas salvas neste navegador. Para deixar permanente no GitHub, copie o código e cole no config.js.");
-      });
-      $("resetAreas").addEventListener("click",()=>{
-        HOTSPOTS = {};
-        Object.entries(C.hotspots || {}).forEach(([key,value])=>{
-          if(featureEnabled[key]) HOTSPOTS[key] = JSON.parse(JSON.stringify(value));
-        });
-        if(hasCountdown) HOTSPOTS.counter = JSON.parse(JSON.stringify(C.contagem.posicao));
-      if(hasGift) HOTSPOTS.backGift = JSON.parse(JSON.stringify((C.botoesVoltar.presentes||{}).posicao || {left:3.7,top:1.5,width:20,height:6}));
-      if(hasDress) HOTSPOTS.backDress = JSON.parse(JSON.stringify((C.botoesVoltar.dresscode||{}).posicao || {left:3.7,top:1.5,width:20,height:6}));
-      if(hasManual) HOTSPOTS.backManual = JSON.parse(JSON.stringify((C.botoesVoltar.manual||{}).posicao || {left:3.7,top:1.5,width:20,height:6}));
-      if(hasCountdown) HOTSPOTS.backCountdown = JSON.parse(JSON.stringify((C.botoesVoltar.contagem||{}).posicao || {left:3.7,top:1.5,width:20,height:6}));
-        localStorage.removeItem(STORAGE_KEY);
-        applyHotspots(); fillInputs();
-      });
-      // Gera código pronto para colar dentro de CONFIG.hotspots no config.js
-      function exportAreas(){
-        const indent = "    ";
-        const buttonEntries = Object.entries(HOTSPOTS).filter(([k])=>k !== "counter" && !k.startsWith("back"));
-        const lines = buttonEntries.map(([k,v])=>{
-          return indent + indent + k + ": { left:" + v.left + ", top:" + v.top + ", width:" + v.width + ", height:" + v.height + " }";
-        }).join(",\n");
-        const c = HOTSPOTS.counter;
-        const backCode = "\n\nbotoesVoltar: {\n" +
-          (hasGift ? "    presentes: { mostrarTexto:"+backTextConfig.backGift+", posicao: "+JSON.stringify(HOTSPOTS.backGift)+" },\n" : "") +
-          (hasDress ? "    dresscode: { mostrarTexto:"+backTextConfig.backDress+", posicao: "+JSON.stringify(HOTSPOTS.backDress)+" },\n" : "") +
-          (hasManual ? "    manual: { mostrarTexto:"+backTextConfig.backManual+", posicao: "+JSON.stringify(HOTSPOTS.backManual)+" },\n" : "") +
-          (hasCountdown ? "    contagem: { mostrarTexto:"+backTextConfig.backCountdown+", posicao: "+JSON.stringify(HOTSPOTS.backCountdown)+" }\n" : "") +
-          "  },";
-        const countdownCode = hasCountdown && c ?
-          "\n\ncontagem: {\n" +
-          "    dataEvento: \"" + C.contagem.dataEvento + "\",\n" +
-          "    textoFinal: \"" + String(C.contagem.textoFinal || "").replace(/\"/g,'\\\"') + "\",\n" +
-          "    corNumero: \"" + C.contagem.corNumero + "\",\n" +
-          "    corLegenda: \"" + C.contagem.corLegenda + "\",\n" +
-          "    posicao: { left:" + c.left + ", top:" + c.top + ", width:" + c.width + ", height:" + c.height + " }\n" +
-          "  }" : "";
-        $("exportBox").value = "hotspots: {\n" + lines + "\n  }," + backCode + countdownCode;
-        /* legacy export removed */
-        return;
-        $("exportBox").value =
-          "hotspots: {\n" + lines + "\n  },\n\n" +
-          "contagem: {\n" +
-          "    dataEvento: \"" + C.contagem.dataEvento + "\",\n" +
-          "    textoFinal: \"" + String(C.contagem.textoFinal || "").replace(/\"/g,'\\\"') + "\",\n" +
-          "    corNumero: \"" + C.contagem.corNumero + "\",\n" +
-          "    corLegenda: \"" + C.contagem.corLegenda + "\",\n" +
-          "    posicao: { left:" + c.left + ", top:" + c.top + ", width:" + c.width + ", height:" + c.height + " }\n" +
-          "  }";
-      }
-      $("copyAreas").addEventListener("click", async()=>{
-        exportAreas(); $("exportBox").select();
-        try{ await navigator.clipboard.writeText($("exportBox").value); alert("Código copiado. Cole dentro do objeto CONFIG no arquivo config.js."); }
-        catch(e){ document.execCommand("copy"); }
-      });
-    })();
+      const end=e=>{if(drag){try{drag.target.releasePointerCapture(e.pointerId)}catch{}drag=null}};
+      stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
+      q('#editCopy').onclick=async()=>{
+        const exported={};
+        for(const key of Object.keys(areaNames))exported[key]=appearances[key];
+        const serialized='// Copie estes dois blocos e substitua os correspondentes no config.js.\n'
+          +'// IMPORTANTE: mantenha principal.layout: "manual" para respeitar as posições editadas.\n'
+          +'hotspots: '+JSON.stringify(places,null,2)+',\n\n'
+          +'aparenciaBotoes: '+JSON.stringify(exported,null,2)+',';
+        q('#editOutput').value=serialized;q('#editOutput').select();
+        try{await navigator.clipboard.writeText(serialized);toast('Posições e aparência copiadas!')}
+        catch{document.execCommand('copy');toast('Código pronto para copiar!')}
+      };
+    }
+  })();
   </script>
 </body>
 </html>

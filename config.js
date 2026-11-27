@@ -1,128 +1,183 @@
-/* ==========================================================================
-   CONFIG.JS  —  ÚNICO ARQUIVO QUE VOCÊ EDITA PARA CRIAR UM NOVO CONVITE
-   ==========================================================================
+/* ===========================================================================
+   PREMIUM INVITES STUDIO — CONFIG.JS MESTRE v1.2 — EDITOR + PREVIEW WHATSAPP AUTOMÁTICO
+   PARA NOVO CLIENTE: edite SOMENTE este config.js e substitua as artes.
+   NÃO precisa editar o index.html e NÃO coloque nome do repositório aqui.
 
-   COMO USAR:
-   1. Troque apenas os arquivos usados na pasta /assets (mantendo os mesmos nomes).
-   2. Edite os valores abaixo (nome, WhatsApp, mapa, cores, etc.).
-   3. Suba no GitHub. Pronto — não precisa mexer no index.html.
-
-   As cores no campo "tema" podem ser nome ('pink'), hexadecimal ('#183f87')
-   ou rgb('rgb(246,193,205)'). Use o formato que preferir.
-
-   DICA: para reposicionar os botões da tela principal, abra o convite no
-   navegador com ?editor=1 no final do link (ex.: .../index.html?editor=1),
-   arraste os botões e clique em "Copiar código". Cole o resultado no campo
-   "hotspots" aqui embaixo
-   ========================================================================== */
-
+   Passos rápidos:
+   1) Dados, links e WhatsApp.
+   2) Ativar/desativar telas em funcionalidades.
+   3) Trocar os arquivos da pasta assets/ (mesmos nomes).
+   4) Se os botões já estiverem desenhados na arte, use estilo "invisivel".
+   5) Para ajustar POSIÇÕES e APARÊNCIA, abra o site com ?editor=1.
+   6) No editor, use "Somente área de clique" para botões já desenhados na arte.
+   7) Copie os dois blocos (hotspots e aparenciaBotoes) gerados pelo editor.
+   8) WhatsApp: só preencha nome, idade e troque assets/preview-whatsapp.jpeg.
+      A GitHub Action gera automaticamente as metatags no HTML PUBLICADO.
+   =========================================================================== */
 window.CONFIG = {
+  // 1. IDENTIDADE DO EVENTO
+  nome: "Nome da Cliente",
+  idade: "XV",
+  dataEvento: "2027-07-03T19:30:00-03:00", // ISO com fuso do local do evento
+  local: "Nome do espaço",
 
-  // ENGINE V4 MODULAR
-
-  // ----- IDENTIDADE DO CONVITE -------------------------------------------
-  // Nome do aniversariante. Aparece no título da aba do navegador e nos
-  // textos automáticos do convite.
-  nome: "Gabrielle",
-
-  // ----- WHATSAPP (CONFIRMAR PRESENÇA) -----------------------------------
-  // numero: DDI + DDD + número, SÓ DÍGITOS (sem +, espaço, parênteses ou traço).
-  //         Ex.: 55 (Brasil) + 31 (DDD) + 985657116 -> "5531985657116"
-  // mensagem: texto que já vem pré-preenchido quando a pessoa abre o WhatsApp.
+  // 2. CONTATOS E LINKS (substituir os exemplos, não reutilizar dados de clientes)
   whatsapp: {
-    numero: "+5531991000561",
-    mensagem: "Olá! Confirmo minha presença no aniversário da Gabrielle."
+    numero: "", // DDI + DDD + número, APENAS DÍGITOS, ex.: 5588999999999
+    mensagem: "Olá! Gostaria de confirmar minha presença."
+  },
+  mapa: "", // URL completa do Google Maps
+  contatoStudio: {
+    numero: "", // WhatsApp do estúdio para o pop-up Info
+    mensagem: "Olá! Quero conhecer os convites da Premium Invites."
+  },
+  album: {
+    ativo: false, // true APENAS quando o álbum tiver sido contratado
+    link: "album/" // caminho relativo: funciona em qualquer repositório GitHub Pages
   },
 
-  // Chave copiada pelo botão Pix da página de presentes.
-  pix: "31991000560",
-
-  // WhatsApp do estúdio no pop-up do botão i da página principal.
-  whatsappStudio: "558888692212",
-
-  // ----- LOCALIZAÇÃO (BOTÃO MAPA) ----------------------------------------
-  // Link completo do Google Maps. Abra o local no Maps, clique em "Compartilar"
-  // -> "Copiar link" e cole aqui (mantenha as aspas).
-  mapa: "https://maps.app.goo.gl/cYH9A4uJjvoP1sxP9?g_st=iw",
-
-  // ----- QUAIS TELAS APARECEM --------------------------------------------
-  // video:     true  -> toca o vídeo (assets/video.mp4) depois da abertura.
-  //            false  -> pula direto da abertura para a tela principal.
-  // Cada opção pode ser true ou false.
-  // Quando estiver false, o hotspot, a tela e a opção do editor são removidos.
-  telas: {
-    video: true,
-    whatsapp: true,
+  // 3. ATIVAR OU DESATIVAR FUNÇÕES
+  // INFO é SEMPRE ATIVO por padrão e não precisa estar aqui.
+  funcionalidades: {
+    carta: true,
+    video: false,       // requer assets/video.mp4
+    musica: false,      // requer assets/musica.mp3
+    confirmar: true,
     localizacao: true,
-    presentes: true,
-    dresscode: true,
     manual: true,
-    info: true,
-    contagem: false
+    dresscode: true,
+    presentes: true,
+    contagem: false,
+    pix: false
   },
 
-  // ----- TEXTOS DOS BOTÕES -----------------------------------------------
-  // Rótulos que aparecem nos botões. Edite livremente.
+  // 4. ARQUIVOS DAS ARTES (troque-os preservando os nomes para facilitar)
+  artes: {
+    carta: "assets/carta.webp",
+    principal: "assets/principal.webp",
+    manual: "assets/manual.webp",
+    dresscode: "assets/dresscode.webp",
+    presentes: "assets/presentes.webp",
+    info: "assets/info.webp",
+    musica: "assets/musica.mp3",
+    video: "assets/video.mp4",
+    previewWhatsApp: "assets/preview-whatsapp.jpeg" // arquivo para compartilhar como imagem
+  },
+
+  // 4B. PREVIA DO WHATSAPP: o GitHub Actions preenche o HTML automaticamente.
+  // Deixe em branco para gerar título/descrição a partir de nome e idade.
+  // imagem: deixe vazio para usar artes.previewWhatsApp.
+  // urlBase: deixe vazio para calcular pelo nome do repositório no GitHub.
+  preview: {
+    titulo: "",      // opcional: ex. "Alice • XV | Convite Especial"
+    descricao: "",   // opcional: ex. "Você está convidado para uma noite especial!"
+    imagem: "",      // opcional: ex. "assets/preview-whatsapp.jpeg"
+    urlBase: ""      // opcional: para domínio próprio (ex. https://convites.exemplo.com/)
+  },
+
+  // 5. APARÊNCIA — APENAS CORES E EFEITOS, ARTES SÃO LIVRES
+  tema: {
+    corFundo: "#0d1b35",
+    corDestaque: "#d4adce",
+    corTexto: "#ffffff",
+    vidro: "rgba(255,255,255,.17)",
+    bordaVidro: "rgba(255,255,255,.55)"
+  },
+  principal: {
+    // "invisivel" = áreas clicáveis sobre botões desenhados na própria arte.
+    // "glass" = mostra botões Liquid Glass gerados pelo index.html.
+    estiloBotoes: "invisivel", // padrão do MASTER: botões já desenhados na arte
+    // "automatico" organiza 3, 4 ou 5 botões; "manual" usa posições abaixo.
+    layout: "manual", // obrigatório para posições arrastadas no ?editor=1
+    mostrarRotulos: true,
+    tamanhoGlass: 23, // % de largura; sempre quadrado visual
+    topoGlass: 61,    // % de altura onde começa o grupo de botões
+    infoEstilo: "invisivel" // botão i continua CLICÁVEL, mas só a arte é visível
+  },
+
+  // 6. CONTAGEM REGRESSIVA
+  contagem: {
+    textoFinal: "A festa começou!",
+    corTexto: "#ffffff"
+  },
+
+  // 7. PIX (botão em tela de presentes ou na página principal)
+  pix: {
+    chave: "", // somente se funcionalidade pix estiver ativa
+    tela: "presentes", // "presentes" ou "principal"
+    texto: "Copiar chave Pix"
+  },
+
+  // 8. MÚSICA E VÍDEO
+  midia: {
+    volume: 0.5,
+    videoMudo: true,
+    mostrarPularVideo: true
+  },
+
+  // 9. ÁREAS CLICÁVEIS - PORCENTAGEM DE 0 a 100 DA ARTE 9:16
+  // Com layout automático, as posições principais são geradas conforme as
+  // funcionalidades ativas. Com layout manual, vale o que está abaixo.
+  // O editor ?editor=1 permite ARRASTAR e REDIMENSIONAR, depois COPIAR O CÓDIGO.
+  // Nenhuma destas posições precisa ser alterada para os botões Glass automáticos.
+  hotspots: {
+    confirm: {left:8,top:62,width:24,height:13.5},
+    map: {left:38,top:62,width:24,height:13.5},
+    gift: {left:68,top:62,width:24,height:13.5},
+    dress: {left:23,top:77,width:24,height:13.5},
+    manual: {left:53,top:77,width:24,height:13.5},
+    album: {left:38,top:80,width:24,height:13.5},
+    info: {left:44,top:91,width:12,height:6.75},
+    pix: {left:23,top:80,width:54,height:7},
+    voltarManual: {left:22,top:88,width:56,height:7},
+    voltarDress: {left:22,top:88,width:56,height:7},
+    voltarPresentes: {left:22,top:88,width:56,height:7},
+    contatoInfo: {left:17,top:78,width:66,height:10},
+    fecharInfo: {left:84,top:3,width:12,height:9},
+    contador: {left:20,top:46,width:60,height:9}
+  },
+
+  // 10. COMO APARECEM BOTÕES DENTRO DAS ARTES (Voltar/Pix/Contato)
+  // Se a arte já tiver "Voltar" desenhado, deixe falso.
+  botoesNasArtes: {
+    mostrarVoltar: false,
+    mostrarPix: false,
+    mostrarContatoInfo: false,
+    mostrarFecharInfo: false
+  },
+
+  // 11. VISUAL INDIVIDUAL DE CADA BOTÃO (NÃO DESATIVA O CLIQUE)
+  // "invisivel" = área clicável transparente sobre o botão pintado na arte.
+  // "glass" = o navegador desenha o botão com efeito Liquid Glass.
+  // "utilitario" = botão simples visível (bom para "Voltar" e "Copiar Pix").
+  // Você pode alterar cada valor AQUI ou pelo editor ?editor=1.
+  aparenciaBotoes: {
+    confirm: "invisivel",
+    map: "invisivel",
+    gift: "invisivel",
+    dress: "invisivel",
+    manual: "invisivel",
+    album: "invisivel",
+    info: "invisivel",      // Sempre clicável
+    pix: "invisivel",
+    voltarManual: "invisivel",
+    voltarDress: "invisivel",
+    voltarPresentes: "invisivel",
+    contatoInfo: "invisivel",
+    fecharInfo: "invisivel"
+  },
+
+  // 12. TEXTOS
   textos: {
     abrir: "Toque para abrir",
-    pularVideo: "Pular vídeo",
+    confirmar: "Confirmar presença",
+    localizacao: "Localização",
+    manual: "Manual do convidado",
+    dresscode: "Dress code",
+    presentes: "Presentes",
+    album: "Álbum digital",
+    info: "Informações",
     voltar: "Voltar",
-    ativarMusica: "Ativar música"
-  },
-
-  // ----- TEMA / CORES ----------------------------------------------------
-  // cor:                 cor principal (barra do navegador mobile, acentos).
-  // corBotaoVoltar:      fundo do botão "Voltar" (tela de presentes).
-  // corTextoBotaoVoltar: texto do botão "Voltar".
-  tema: {
-    cor: "#183f87",
-    corBotaoVoltar: "rgba(255,255,255,.76)",
-    corTextoBotaoVoltar: "#132a58"
-  },
-
-
-  // ----- BOTÕES DE VOLTAR -------------------------------------------------
-  // mostrarTexto: true mostra “Voltar”; false deixa apenas a área clicável.
-  // A posição pode ser alterada no editor ?editor=1.
-  botoesVoltar: {
-    presentes: { mostrarTexto:false, posicao: { left:22, top:86, width:56, height:7 } },
-    dresscode: { mostrarTexto:false, posicao: { left:22, top:88, width:56, height:7 } },
-    manual: { mostrarTexto:false, posicao: { left:22, top:89, width:56, height:7 } }
-  },
-
-  // ----- POSIÇÃO DOS BOTÕES NA TELA PRINCIPAL ----------------------------
-  // Valores em PORCENTAGEM da imagem (0 a 100). Para evitar mexer à mão,
-  // use o editor (?editor=1) e cole o resultado aqui.
-  //   left/top: canto superior esquerdo do botão
-  //   width/height: tamanho do botão
-    hotspots: {
-        confirm: { left:8, top:57, width:25, height:14 },
-        map: { left:37, top:57, width:26, height:14 },
-        gift: { left:66, top:57, width:26, height:14 },
-        dress: { left:22, top:71, width:25, height:14 },
-        manual: { left:52, top:71, width:26, height:14 },
-        info: { left:43, top:84, width:14, height:8 }
-  },
-
-  // ----- CONTAGEM REGRESSIVA ---------------------------------------------
-  // Formato da data: ANO-MÊS-DIAT HORA:MINUTO:SEGUNDO (sem espaço antes do T).
-  // Exemplo: "2026-10-03T16:00:00"
-  // A posição pode ser ajustada no editor escolhendo "Contador (na tela)".
-  // corNumero altera somente a cor dos números.
-  // corLegenda altera a cor de Meses, Dias, Horas, Min e Seg.
-  // Aceita hexadecimal, nome de cor ou rgb().
-  contagem: {
-    dataEvento: "2027-01-09T21:00:00",
-    textoFinal: "A festa começou!",
-    corNumero: "#ffffff",
-    corLegenda: "#ffffff",
-    posicao: { left:22.5175531649361, top:51.45224389795505, width:56.19169641074281, height:6.218642289127358 }
-  },
-
-  // ----- MÚSICA DE FUNDO -------------------------------------------------
-  // volume: de 0 (mudo) a 1 (máximo). O padrão 0.30 é agradável e não
-  //         briga com o áudio do vídeo.
-  musica: {
-    volume: 0.30
+    pularVideo: "Pular vídeo"
   }
 };
