@@ -85,6 +85,23 @@ function pick(e){
 q('#cameraFile').onchange=pick;q('#galleryFile').onchange=pick;q('#zoom').oninput=e=>{if(!im)return;let old=sc,n=+e.target.value;x=540-(540-x)*n/old;y=960-(960-y)*n/old;sc=n;draw()};
 function tp(e){let r=ed.getBoundingClientRect();return{x:(e.clientX-r.left)*1080/r.width,y:(e.clientY-r.top)*1920/r.height}}let touches=new Map(),gesture=null;function beginGesture(){let a=[...touches.values()];if(a.length<2)return;let p1=a[0],p2=a[1];gesture={dist:Math.hypot(p2.x-p1.x,p2.y-p1.y),mx:(p1.x+p2.x)/2,my:(p1.y+p2.y)/2,scale:sc,x,y}}
 ed.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'){if(!im)return;drag=1;ed.setPointerCapture(e.pointerId);let p=tp(e);sx=p.x;sy=p.y;bx=x;by=y;return}touches.set(e.pointerId,tp(e));if(touches.size===2){e.preventDefault();beginGesture()}});ed.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){if(!drag)return;let p=tp(e);x=bx+p.x-sx;y=by+p.y-sy;draw();return}if(!touches.has(e.pointerId))return;touches.set(e.pointerId,tp(e));if(touches.size>=2&&im&&gesture){e.preventDefault();let a=[...touches.values()],p1=a[0],p2=a[1],dist=Math.hypot(p2.x-p1.x,p2.y-p1.y),mx=(p1.x+p2.x)/2,my=(p1.y+p2.y)/2,n=Math.max(1,Math.min(4,gesture.scale*(dist/gesture.dist))),ratio=n/gesture.scale;sc=n;x=mx-(gesture.mx-gesture.x)*ratio;y=my-(gesture.my-gesture.y)*ratio;q('#zoom').value=sc;draw()}});function end(e){if(e.pointerType==='mouse')drag=0;touches.delete(e.pointerId);if(touches.size<2)gesture=null}ed.addEventListener('pointerup',end);ed.addEventListener('pointercancel',end);
+// Verifica o formato real gerado pelo canvas. Safari pode retornar PNG ao pedir WebP.
+function encodeCanvas(canvas,mime,quality){
+  return new Promise((resolve,reject)=>canvas.toBlob(blob=>{
+    if(blob && blob.type===mime){resolve(blob);return}
+    if(mime==='image/webp'){
+      canvas.toBlob(jpg=>{
+        if(jpg && jpg.type==='image/jpeg')resolve(jpg);
+        else reject(Error('Seu navegador não conseguiu gerar a imagem. Atualize o Safari ou tente outro navegador.'));
+      },'image/jpeg',quality);
+    }else reject(Error('Seu navegador não conseguiu gerar a imagem em '+mime+'.'));
+  },mime,quality));
+}
+function encodedFormat(blob){
+  if(blob.type==='image/webp')return {ext:'webp',mime:'image/webp'};
+  if(blob.type==='image/jpeg')return {ext:'jpg',mime:'image/jpeg'};
+  throw Error('Formato de imagem gerado não suportado: '+(blob.type||'desconhecido'));
+}
 async function compose(){
   if(!im)throw Error('Escolha uma foto primeiro.');
   const out=document.createElement('canvas');out.width=1080;out.height=1920;
@@ -92,14 +109,14 @@ async function compose(){
   const frame=new Image;
   await new Promise((resolve,reject)=>{frame.onload=resolve;frame.onerror=()=>reject(Error('A moldura não foi encontrada em '+C.moldura));frame.src=C.moldura});
   context.drawImage(frame,0,0,1080,1920);
-  return new Promise((resolve,reject)=>out.toBlob(blob=>blob?resolve(blob):reject(Error('Falha ao gerar a foto com moldura.')),'image/webp',C.qualidadeWebp||.82));
+  return encodeCanvas(out,'image/webp',C.qualidadeWebp||.82);
 }
 async function makeThumb(blob){
   const bmp=await createImageBitmap(blob),o=document.createElement('canvas');
   o.width=360;o.height=640;o.getContext('2d').drawImage(bmp,0,0,360,640);bmp.close?.();
-  return new Promise((resolve,reject)=>o.toBlob(result=>result?resolve(result):reject(Error('Falha ao gerar a miniatura.')),'image/webp',.68));
+  return encodeCanvas(o,encodedFormat(blob).mime,.68);
 }
-async function shareBlob(blob){let f=new File([blob],'meu-momento.webp',{type:'image/webp'});if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f],title:C.evento.titulo});else{let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=f.name;a.click()}}
+async function shareBlob(blob){const fmt=encodedFormat(blob);let f=new File([blob],'meu-momento.'+fmt.ext,{type:fmt.mime});if(navigator.canShare?.({files:[f]}))await navigator.share({files:[f],title:C.evento.titulo});else{let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=f.name;a.click()}}
 q('#share').onclick=async()=>{try{q('#status').textContent='Preparando sua foto…';let b=await compose();await shareBlob(b);q('#status').textContent=''}catch(e){q('#status').textContent=e.message}};
 // Retentativas reaproveitam os arquivos já enviados, evitando duplicações desnecessárias.
 q('#publish').onclick=async()=>{
@@ -111,13 +128,16 @@ q('#publish').onclick=async()=>{
     if(!uploadDraft||uploadDraft.file!==selectedFile||uploadDraft.guest!==guest){
       st.textContent='Preparando foto com moldura e miniatura…';
       const framed=await compose(),thumbnail=await makeThumb(framed);
+      const formato=encodedFormat(framed);
+      if(thumbnail.type!==formato.mime)throw Error('A miniatura foi gerada em formato diferente da foto.');
+      if(framed.size>5*1024*1024||thumbnail.size>5*1024*1024)throw Error('A foto ficou muito grande para enviar. Experimente outra imagem.');
       const safe=guest.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').toLowerCase().slice(0,25)||'convidado';
       const randId=window.crypto?.randomUUID?.().slice(0,8)||Math.random().toString(36).slice(2,10);
       const basename=Date.now()+'-'+safe+'-'+randId;
       uploadDraft={file:selectedFile,guest,framed,thumbnail,
         originalPath:C.eventoId+'/original/'+basename+'.'+selectedInfo.ext,
-        framedPath:C.eventoId+'/framed/'+basename+'.webp',
-        thumbPath:C.eventoId+'/thumbs/'+basename+'.webp',
+        framedPath:C.eventoId+'/framed/'+basename+'.'+formato.ext,
+        thumbPath:C.eventoId+'/thumbs/'+basename+'.'+formato.ext,
         originalSent:false,framedSent:false,thumbSent:false};
     }
     const d=uploadDraft;
@@ -129,12 +149,12 @@ q('#publish').onclick=async()=>{
     }
     if(!d.framedSent){
       st.textContent='Enviando a versão com moldura…';
-      const result=await S.storage.from(C.bucket).upload(d.framedPath,d.framed,{contentType:'image/webp',cacheControl:'31536000',upsert:false});
+      const result=await S.storage.from(C.bucket).upload(d.framedPath,d.framed,{contentType:encodedFormat(d.framed).mime,cacheControl:'31536000',upsert:false});
       if(result.error)throw result.error;d.framedSent=true;
     }
     if(!d.thumbSent){
       st.textContent='Enviando miniatura para a galeria…';
-      const result=await S.storage.from(C.bucket).upload(d.thumbPath,d.thumbnail,{contentType:'image/webp',cacheControl:'31536000',upsert:false});
+      const result=await S.storage.from(C.bucket).upload(d.thumbPath,d.thumbnail,{contentType:encodedFormat(d.thumbnail).mime,cacheControl:'31536000',upsert:false});
       if(result.error)throw result.error;d.thumbSent=true;
     }
     st.textContent='Registrando momento no álbum…';
