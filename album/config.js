@@ -17,7 +17,7 @@ window.ALBUM_CONFIG = {
   // EDITE TEXTOS DESTE ÁLBUM
   evento: {
     titulo: "Álbum Online",
-    subtitulo: "Gabriele faz XV Anos",
+    subtitulo: "Gabrielle faz XV Anos",
     chamada: "Compartilhe seus momentos!"
   },
 
